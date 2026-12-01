@@ -716,27 +716,7 @@
     "meta": {
       "version": 5
     },
-    "net_colors": {
-      "+3V3": "rgb(255, 120, 0)",
-      "/CFG_OUT": "rgb(0, 180, 140)",
-      "/MISO": "rgb(0, 130, 60)",
-      "/MOSI": "rgb(0, 200, 80)",
-      "/SCAN_OUT": "rgb(100, 210, 0)",
-      "/SCLK1": "rgb(255, 215, 0)",
-      "/SCLK2": "rgb(235, 175, 0)",
-      "/SCLK3": "rgb(215, 140, 0)",
-      "/SCLK4": "rgb(255, 235, 60)",
-      "/SCLK5": "rgb(195, 160, 30)",
-      "/SCLK_3V3": "rgb(255, 230, 120)",
-      "/SCLK_5V": "rgb(255, 200, 0)",
-      "CAPTURE": "rgb(170, 60, 255)",
-      "CFG_LATCH": "rgb(90, 40, 180)",
-      "CFG_OE_N": "rgb(200, 150, 255)",
-      "GND": "rgb(132, 132, 132)",
-      "GPIO": "rgb(210, 110, 255)",
-      "UPDATE": "rgb(120, 0, 200)",
-      "VCC": "rgb(220, 0, 0)"
-    },
+    "net_colors": {},
     "netclass_assignments": {},
     "netclass_patterns": [
       {

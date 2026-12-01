@@ -7097,7 +7097,7 @@
 	)
 	(wire
 		(pts
-			(xy 127 160.02) (xy 127 165.1)
+			(xy 129.54 165.1) (xy 129.54 163.83)
 		)
 		(stroke
 			(width 0)
@@ -7454,6 +7454,16 @@
 			(type default)
 		)
 		(uuid "442eb9e7-730c-4456-a444-16ee168d1806")
+	)
+	(wire
+		(pts
+			(xy 127 165.1) (xy 127 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4492a06c-742a-4ccb-a065-6a28f752d963")
 	)
 	(wire
 		(pts
@@ -7997,7 +8007,7 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 45.72) (xy 48.26 45.72)
+			(xy 50.8 45.72) (xy 46.99 45.72)
 		)
 		(stroke
 			(width 0)
@@ -8374,6 +8384,16 @@
 			(type default)
 		)
 		(uuid "c4fbaa89-336f-4462-975e-2eb1cc03fe0b")
+	)
+	(wire
+		(pts
+			(xy 129.54 165.1) (xy 127 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c749b10e-a961-4dca-b935-5049febc8691")
 	)
 	(wire
 		(pts
@@ -15258,7 +15278,7 @@
 		(dnp no)
 		(uuid "5555f8ae-fd23-445b-b7fd-9f4fc9bdb952")
 		(property "Reference" "U102"
-			(at 129.54 316.23 0)
+			(at 132.588 314.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20209,7 +20229,7 @@
 	)
 	(symbol
 		(lib_id "power:VCC")
-		(at 48.26 45.72 0)
+		(at 46.99 45.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20219,7 +20239,7 @@
 		(dnp no)
 		(uuid "8ff4b8cc-d46d-481e-b5df-9e341129704c")
 		(property "Reference" "#PWR1001"
-			(at 48.26 41.91 0)
+			(at 46.99 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20230,7 +20250,7 @@
 			)
 		)
 		(property "Value" "VCC"
-			(at 48.26 41.91 0)
+			(at 46.99 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20240,7 +20260,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 48.26 45.72 0)
+			(at 46.99 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20251,7 +20271,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 48.26 45.72 0)
+			(at 46.99 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20262,7 +20282,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 48.26 45.72 0)
+			(at 46.99 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21360,7 +21380,7 @@
 		(dnp no)
 		(uuid "9c9ab44e-b5c3-4f34-b7a6-d82638038097")
 		(property "Reference" "U103"
-			(at 170.18 143.51 0)
+			(at 168.91 143.256 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24598,7 +24618,7 @@
 	)
 	(symbol
 		(lib_id "power:VCC")
-		(at 127 165.1 0)
+		(at 129.54 163.83 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24608,7 +24628,7 @@
 		(dnp no)
 		(uuid "cd59b11f-9498-48c9-b582-00a6b842b666")
 		(property "Reference" "#PWR1014"
-			(at 127 161.29 0)
+			(at 129.54 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24619,7 +24639,7 @@
 			)
 		)
 		(property "Value" "VCC"
-			(at 127 161.29 0)
+			(at 129.54 160.02 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24629,7 +24649,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 127 165.1 0)
+			(at 129.54 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24640,7 +24660,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 127 165.1 0)
+			(at 129.54 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24651,7 +24671,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 127 165.1 0)
+			(at 129.54 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
