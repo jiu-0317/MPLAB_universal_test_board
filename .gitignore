@@ -1,0 +1,39 @@
+# ===== KiCad 자동 생성물 (올리지 않음) =====
+# 자동 백업 (scan28-backups/ 21MB)
+*-backups/
+# 로컬 히스토리 (KiCad 내장 git 저장소: Save_pcb_* 태그 등)
+.history/
+# 자동저장 / 잠금 / 캐시
+_autosave-*
+\#auto_saved_files\#
+*.bak
+*.lck
+~*
+fp-info-cache
+*.kicad_prl
+# 3D 뷰어 / DRC 캐시
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-cache.lib
+*.dsn
+*.ses
+
+# ===== 제작 출력물 압축본 =====
+# mfr/ 폴더에 원본이 있으므로 zip은 중복
+*.zip
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ===== 시뮬레이션 대용량 출력 (필요하면 이 줄 삭제) =====
+# *.vcd
+
+# ===== OS / 에디터 =====
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

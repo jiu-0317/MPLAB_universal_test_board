@@ -1,0 +1,40 @@
+ERC report (2026-11-17T05:14:42, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+
+***** Sheet /cells1_2/
+
+***** Sheet /cells3_4/
+
+***** Sheet /cells5_6/
+
+***** Sheet /cells7_8/
+
+***** Sheet /cells9_10/
+
+***** Sheet /cells11_12/
+
+***** Sheet /cells13_14/
+
+***** Sheet /cells15_16/
+
+***** Sheet /cells17_18/
+
+***** Sheet /cells19_20/
+
+***** Sheet /cells21_22/
+
+***** Sheet /cells23_24/
+
+***** Sheet /cells25_26/
+
+***** Sheet /cells27_28/
+
+ ** ERC messages: 0  Errors 0  Warnings 0
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters
