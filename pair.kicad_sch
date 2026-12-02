@@ -20959,7 +20959,7 @@
 			)
 		)
 		(property "Value" "74HC74"
-			(at 49.53 105.41 0)
+			(at 48.514 107.442 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
