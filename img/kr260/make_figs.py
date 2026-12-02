@@ -486,14 +486,14 @@ def f12(g):
     g.wire([(500, 199), (500, 300)]); g.text(510, 228, '2x6 케이블 ×4', 12)
     g.box(400, 300, 200, 40, '직렬 100Ω ×28', 'safe', 13)
     g.wire([(500, 340), (500, 380)])
-    g.box(380, 380, 240, 56, ['버스 스위치', '74CB3T3245 ×4 (양방향)'], 'safe', 13)
+    g.box(380, 380, 240, 56, ['레벨 시프터', 'TXS0108E ×4 (3.3V↔5V)'], 'safe', 13)
     g.wire([(500, 436), (500, 650)], start_arrow=True)
     g.text(510, 590, '일반 모드에서만 연결', 12, weight='bold', color=C['safe'][1])
     # mode switch
     g.box(50, 380, 250, 56, ['모드 스위치', 'SPDT break-before-make'], 'pwr', 13)
     g.text(175, 366, 'TEST_N / NORM_N → KR260도 읽음 (인터록)', 11, 'middle', color='#555')
     g.wire([(300, 408), (380, 408)]); g.text(340, 396, 'NORM_N', 11, 'middle', 'bold')
-    g.text(340, 422, '→ /OE', 11, 'middle')
+    g.text(340, 422, '→ 반전 → OE', 11, 'middle')
     g.wire([(140, 436), (140, 480), (990, 480)], color=C['pwr'][1])
     g.text(150, 494, 'TEST_N → OR 게이트 (TEST 위치가 아니면 595 강제 OFF)', 11, weight='bold', color=C['pwr'][1])
     # test path
@@ -516,60 +516,226 @@ def f12(g):
     g.box(380, 650, 560, 40, '/DUT1 … /DUT28', 'dut', 14)
     g.wire([(795, 620), (795, 650)], start_arrow=True)
     g.wire([(660, 690), (660, 730)])
-    g.box(480, 730, 360, 46, ['DUT 연결부', '퍼스낼리티 보드 / 소켓'], 'dut', 13)
-    g.box(60, 730, 290, 46, ['DUT 전원 레일', '레귤레이터 · eFuse · INA226'], 'pwr', 12)
-    g.wire([(350, 753), (480, 753)])
+    g.box(480, 730, 360, 46, ['JP1–28 (1x2 점퍼) → J2 DIP-28 ZIF', '전원 핀만 점퍼 빼고 점퍼선'], 'dut', 13)
+    g.box(60, 730, 290, 46, ['DUT_5V 레일 → J_PWR1/2', '로드 스위치 · eFuse · INA226'], 'pwr', 12)
+    g.wire([(350, 753), (480, 753)]); g.text(415, 741, '점퍼선', 11, 'middle', 'bold', C['pwr'][1])
     g.box(60, 800, 290, 40, '배럴잭 5V → 보드 VCC · 3.3V LDO', 'pwr', 12)
     g.wire([(205, 800), (205, 776)])
 
 
 # =====================================================================================  13 직결 배선
-@fig('13_direct_path', 1180, 300)
+@fig('13_direct_path', 1180, 320)
 def f13(g):
-    g.title('일반 모드 직결 경로 (핀 1개)', 'KR260 → 직렬 100Ω → 버스 스위치 → /DUTn')
-    y = 130
-    g.box(20, y - 28, 150, 56, ['KR260', 'Pmod 핀'], 'kr', 13)
+    g.title('일반 모드 직결 경로 (핀 1개)', 'KR260 Pmod → 직렬 100Ω → 레벨 시프터 (3.3V ↔ 5V) → /DUTn')
+    y = 140
+    g.box(20, y - 28, 150, 56, ['KR260', 'Pmod 핀 (3.3V)'], 'kr', 13)
     g.wire([(170, y), (220, y)], arrow=False)
     g.res(220, y, label='100Ω', length=60)
     g.wire([(280, y), (330, y)])
-    g.box(330, y - 40, 220, 80, None, 'safe')
-    g.text(440, y - 22, '74CB3T3245 (1채널)', 12, 'middle', 'bold')
-    g.text(345, y + 10, 'A', 14, weight='bold'); g.text(535, y + 10, 'B', 14, 'end', 'bold')
-    g.wire([(380, y + 10), (500, y + 10)], start_arrow=True)
-    g.wire([(440, 50), (440, y - 40)]); g.text(450, 58, '/OE ← NORM_N', 12, weight='bold')
-    g.wire([(550, y), (700, y)])
+    g.box(330, y - 40, 230, 80, None, 'safe')
+    g.text(445, y - 22, 'TXS0108E (1채널)', 12, 'middle', 'bold')
+    g.text(345, y + 10, 'A 3.3V', 13, weight='bold'); g.text(545, y + 10, 'B 5V', 13, 'end', 'bold')
+    g.wire([(400, y + 10), (500, y + 10)], start_arrow=True)
+    g.wire([(445, 62), (445, y - 40)]); g.text(455, 66, 'OE ← NORM (NORM_N 반전, High = 연결)', 12, weight='bold')
+    g.wire([(560, y), (700, y)])
     g.dot(700, y)
     g.box(700, y - 20, 120, 40, '/DUTn', 'dut', 14)
-    branches = ['J2 / 퍼스낼리티 보드 핀', '구동버퍼 U?06 Y (Hi-Z)', 'CAPTURE MUX U?03 I1', 'R?06 100k ↓GND', 'TPn']
+    branches = ['JPn 점퍼 → J2 소켓 핀 n', '구동버퍼 U?06 Y (Hi-Z)', 'CAPTURE MUX U?03 I1', 'R?06 100k ↓GND', 'TPn']
     for i, b in enumerate(branches):
-        yy = 70 + i * 34
+        yy = 80 + i * 34
         g.wire([(820, y), (860, y), (860, yy), (900, yy)])
         g.text(906, yy, b, 12)
-    g.box(20, 245, 1140, 40, None, 'note', sw=1)
-    g.text(36, 265, '100Ω: KR260과 DUT가 반대로 구동해도 약 33 mA 이하로 제한.  CB3T: DUT 5V가 와도 KR260 쪽은 약 3.3V로 제한.  테스트 모드에선 끊김(Pmod는 입력+풀다운).', 12)
+    g.box(20, 262, 1140, 46, None, 'note', sw=1)
+    g.text(36, 276, '100Ω: KR260과 DUT가 반대로 구동해도 약 33 mA 이하.  TXS0108E: A쪽 VCCA = 보드 3.3V, B쪽 VCCB = DUT_5V.  OE=Low면 I/O Hi-Z + 내부 풀업 꺼짐.', 12)
+    g.text(36, 296, '테스트 모드: 레벨 시프터 끊김, Pmod는 입력 + 풀다운.  DUT 입력이 TTL 문턱(VIH 2.0V)이면 74CB3T3245(/OE ← NORM_N)로 대체 가능.', 12)
 
 
-# =====================================================================================  14 퍼스낼리티 보드
-@fig('14_personality', 1180, 330)
+# =====================================================================================  14 모드 선택 로직
+@fig('14_mode_logic', 1180, 470)
 def f14(g):
-    g.title('퍼스낼리티(어댑터) 보드로 DUT 전원 분배', '칩마다 전원 핀 위치가 다르므로 칩별 작은 보드에서 배선')
-    g.box(20, 80, 300, 210, None, 'white')
-    g.text(170, 100, '메인 보드', 14, 'middle', 'bold')
-    g.box(40, 120, 260, 40, '/DUT1 … /DUT28 (셀·버스 스위치)', 'dut', 12)
-    g.box(40, 175, 260, 40, 'DUT_VDD_A · DUT_VDD_B', 'pwr', 12)
-    g.box(40, 230, 260, 40, 'DUT_VIO · GND', 'pwr', 12)
-    g.box(360, 80, 90, 210, ['연결', '커넥터'], 'kr', 13)
-    for yy in (140, 195, 250):
-        g.wire([(300, yy), (360, yy)]); g.wire([(450, yy), (510, yy)])
-    g.box(510, 80, 650, 210, None, 'white')
-    g.text(835, 100, '퍼스낼리티 보드 (칩 소켓 / ZIF)', 14, 'middle', 'bold')
-    g.box(940, 130, 190, 140, ['DUT', '(MPW 칩)'], 'dut', 14)
-    g.wire([(510, 140), (940, 155)])
-    g.text(600, 128, '신호 핀 → 해당 /DUTn', 12, weight='bold', color=C['dut'][1])
-    g.wire([(510, 195), (940, 200)], color=C['pwr'][1])
-    g.wire([(510, 250), (940, 245)], color=C['pwr'][1])
-    g.text(600, 222, '전원 핀 → 전원 레일 (/DUTn 선에는 연결하지 않음)', 12, weight='bold', color=C['pwr'][1])
-    g.text(20, 312, '전원 핀을 /DUTn에서 떼면: 구동버퍼가 실수로 켜져도 단락 없음, 일반 모드에서 KR260 핀이 전원 레일에 닿지 않음.', 12)
+    g.title('모드 선택 로직', 'SPDT 스위치 하나가 595 출력(스캔 구동)과 레벨 시프터(KR260 직결) 중 하나만 켠다')
+    g.box(20, 130, 170, 200, ['모드 스위치', 'SPDT', 'break-before-make', '공통 단자 = GND'], 'pwr', 13)
+    yT, yN = 170, 300
+    g.wire([(190, yT), (560, yT)])
+    g.text(200, yT - 12, 'TEST_N', 13, weight='bold', color=C['pwr'][1])
+    g.dot(300, yT); g.wire([(300, yT), (300, 196)], arrow=False)
+    g.box(220, 196, 170, 34, '10k↑3.3V · 100nF↓', 'safe', 12, bold_first=False)
+    g.wire([(420, 140), (560, 140)])
+    g.text(415, 140, 'CFG_OE_N_HOST (U3.Y6)', 12, 'end', 'bold')
+    g.box(560, 120, 170, 70, ['OR 게이트', '74AHCT1G32 @5V'], 'pwr', 13)
+    g.wire([(730, 155), (800, 155)]); g.text(765, 140, '10k↑VCC', 11, 'middle')
+    g.box(800, 125, 190, 60, ['74HC595 ×14', '/OE = CFG_OE_N_595'], 'cfg', 12)
+    g.wire([(990, 155), (1030, 155)])
+    g.box(1030, 125, 130, 60, ['구동버퍼 ×28', '셀 출력'], 'scan', 12)
+    g.text(560, 215, 'TEST가 아니면 → 595 Hi-Z → OUT_EN=0 → 구동버퍼 28개 Hi-Z', 12, color=C['pwr'][1])
+    g.wire([(190, yN), (560, yN)])
+    g.text(200, yN - 12, 'NORM_N', 13, weight='bold', color=C['safe'][1])
+    g.dot(300, yN); g.wire([(300, yN), (300, 326)], arrow=False)
+    g.box(220, 326, 170, 34, '10k↑3.3V · 100nF↓', 'safe', 12, bold_first=False)
+    g.box(560, 270, 170, 60, ['인버터', '74LVC1G04 @3.3V'], 'safe', 12)
+    g.wire([(730, 300), (800, 300)]); g.text(765, 285, 'NORM', 11, 'middle', 'bold'); g.text(765, 316, '10k↓GND', 11, 'middle')
+    g.box(800, 270, 190, 60, ['레벨 시프터 ×4', 'TXS0108E, OE=1 연결'], 'safe', 12)
+    g.wire([(990, 300), (1030, 300)], start_arrow=True)
+    g.box(1030, 270, 130, 60, ['/DUT1–28', '↔ KR260 Pmod'], 'dut', 12)
+    g.text(560, 350, 'NORMAL일 때만 NORM=1 → 레벨 시프터 연결', 12, color=C['safe'][1])
+    g.box(20, 380, 1140, 76, None, 'note', sw=1)
+    g.text(36, 398, 'TEST : TEST_N=0, NORM_N=1 → 595는 호스트 CFG_OE_N을 따름, 레벨 시프터 끊김', 12)
+    g.text(36, 418, 'NORMAL : TEST_N=1, NORM_N=0 → 595 강제 OFF, 레벨 시프터 연결', 12)
+    g.text(36, 438, '전환 중 · 고장 · 선 빠짐 : 둘 다 1 → 둘 다 OFF.   TEST_N, NORM_N은 KR260 RPi 헤더 입력으로도 연결 (소프트웨어 인터록)', 12)
+
+
+# =====================================================================================  16 점퍼 1핀
+@fig('16_jumper_pin', 1180, 480)
+def f16(g):
+    g.title('DUT 소켓 핀 1개의 전원 점퍼 (JPn)', '소켓 핀 n과 /DUTn 사이에 1x2 점퍼. 전원 핀은 쇼트 점퍼를 빼고 점퍼선으로 공용 전원 단자에 연결')
+    for px, power in ((20, False), (600, True)):
+        g.box(px, 66, 560, 270, None, 'white', sw=1.2)
+        g.text(px + 280, 86, '전원 핀: 쇼트 점퍼 뺌 + 점퍼선' if power else '신호 핀: 쇼트 점퍼 꽂음', 14, 'middle', 'bold',
+               C['pwr'][1] if power else C['dut'][1])
+        y = 240
+        g.box(px + 20, y - 30, 150, 60, ['/DUTn', '셀 · 레벨 시프터 · TP'], 'dut', 13)
+        p2, p1 = px + 230, px + 300
+        g.wire([(px + 170, y), (p2, y)], arrow=False)
+        g.box(p2, y - 12, 24, 24, None, 'white', r=2, sw=1.4)
+        g.box(p1, y - 12, 24, 24, None, 'white', r=2, sw=1.4)
+        g.dot(p2 + 12, y, 4); g.dot(p1 + 12, y, 4)
+        g.text(p2 + 12, y + 26, '2', 11, 'middle'); g.text(p1 + 12, y + 26, '1', 11, 'middle')
+        g.text(px + 277, y + 46, 'JPn (1x2, 2.54 mm)', 12, 'middle', 'bold')
+        g.wire([(p1 + 24, y), (px + 400, y)], arrow=False)
+        g.text(px + 362, y - 12, 'SOCK_n', 11, 'middle', color='#555')
+        g.box(px + 400, y - 30, 140, 60, ['J2 ZIF 소켓', '핀 n'], 'dut', 13)
+        g.box(px + 200, 110, 260, 44, ['공용 전원 단자 J_PWR', 'DUT_5V ×2 · GND ×2'], 'pwr', 12)
+        if not power:
+            g.raw(f'<rect x="{p2 - 6}" y="{y - 16}" width="{p1 - p2 + 36}" height="32" rx="5" fill="#333" '
+                  f'fill-opacity="0.18" stroke="#333" stroke-width="1.4"/>')
+            g.text(px + 277, y + 68, '쇼트 점퍼 꽂음 → 소켓 핀 n = /DUTn', 12, 'middle', 'bold', C['dut'][1])
+        else:
+            g.wire([(p1 + 12, y - 12), (p1 + 12, 156)], color=C['pwr'][1], sw=2.2, dash=True)
+            g.text(p1 + 22, 185, '점퍼선', 12, weight='bold', color=C['pwr'][1])
+            g.text(p1 + 22, 203, '(5V 또는 GND)', 11, color=C['pwr'][1])
+            g.text(px + 277, y + 68, '쇼트 점퍼 없음 → /DUTn 분리', 12, 'middle', 'bold', C['pwr'][1])
+    g.box(20, 352, 1140, 112, None, 'note', sw=1)
+    g.text(36, 372, '신호 핀: JPn에 쇼트 점퍼를 꽂는다 → 소켓 핀 n = /DUTn. 지금 회로(J2 핀 n이 /DUTn에 직결)와 전기적으로 같다.', 12)
+    g.text(36, 396, '전원 핀: 쇼트 점퍼를 빼서 소켓 핀을 /DUTn에서 끊고, JPn 1번 핀(소켓 쪽)에 점퍼선을 꽂아 J_PWR의 5V 또는 GND에 연결한다.', 12)
+    g.text(36, 420, '끊긴 /DUTn은 핀맵에서 power → 테스트 모드 셀 설정 0000, 일반 모드 Pmod 입력. 셀 구동버퍼와 KR260이 칩 전원에 닿는 경로가 없다.', 12)
+    g.text(36, 444, '점퍼 작업은 DUT_5V를 끈 상태에서만 한다.', 12, weight='bold', color=C['pwr'][1])
+
+
+# =====================================================================================  17 소켓 주변 배치
+@fig('17_jumper_layout', 1180, 700)
+def f17(g):
+    g.title('소켓 주변 배치 (위에서 본 그림)', '예: VCC = 28번, GND = 14번인 칩 → JP28, JP14만 쇼트 점퍼를 빼고 점퍼선으로 연결')
+    sx0, sx1, sy0 = 520, 660, 140
+    g.box(sx0, sy0, sx1 - sx0, 350, None, 'dut')
+    g.text(590, sy0 + 165, 'J2', 15, 'middle', 'bold'); g.text(590, sy0 + 187, 'DIP-28 ZIF', 12, 'middle')
+    ys = [sy0 + 12 + i * 25 for i in range(14)]
+    g.box(150, sy0, 150, 350, ['/DUT1–14', '셀 · 레벨 시프터', 'TP1–14'], 'dut', 13)
+    g.box(880, sy0, 150, 350, ['/DUT28–15', '셀 · 레벨 시프터', 'TP28–15'], 'dut', 13)
+    g.text(454, sy0 - 14, 'JP1–JP14', 12, 'middle', 'bold')
+    g.text(770, sy0 - 14, 'JP28–JP15', 12, 'middle', 'bold')
+    for side, pins in (('L', range(1, 15)), ('R', range(28, 14, -1))):
+        for y, pn in zip(ys, pins):
+            if side == 'L':
+                g.text(sx0 + 10, y, str(pn), 11, weight='bold')
+                s1, s2 = 462, 430
+                g.wire([(sx0, y), (s1 + 16, y)], arrow=False)
+                g.wire([(s2, y), (300, y)], arrow=False)
+            else:
+                g.text(sx1 - 10, y, str(pn), 11, 'end', 'bold')
+                s1, s2 = 702, 734
+                g.wire([(sx1, y), (s1, y)], arrow=False)
+                g.wire([(s2 + 16, y), (880, y)], arrow=False)
+            for sx in (s1, s2):
+                g.box(sx, y - 8, 16, 16, None, 'white', r=2, sw=1.2)
+            if pn not in (14, 28):
+                xa = min(s1, s2) - 3
+                g.raw(f'<rect x="{xa}" y="{y - 10}" width="54" height="20" rx="4" fill="#333" fill-opacity="0.18" '
+                      f'stroke="#333" stroke-width="1.1"/>')
+    g.box(520, 72, 140, 44, ['J_PWR1', '5V ×2 · GND ×2'], 'pwr', 12)
+    g.box(520, 538, 140, 44, ['J_PWR2', '5V ×2 · GND ×2'], 'pwr', 12)
+    g.wire([(710, 144), (710, 94), (662, 94)], color=C['pwr'][1], sw=2.2, dash=True)
+    g.text(730, 78, '점퍼선: 28번 → 5V', 12, weight='bold', color=C['pwr'][1])
+    g.text(730, 102, '디커플링 100nF ×2 + 10µF (J_PWR 옆)', 11, color='#555')
+    g.wire([(470, 485), (470, 560), (518, 560)], color=C['pwr'][1], sw=2.2, dash=True)
+    g.text(460, 548, '점퍼선: 14번 → GND', 12, 'end', 'bold', C['pwr'][1])
+    g.text(672, 560, '디커플링 100nF ×2 + 10µF', 11, color='#555')
+    g.box(20, 600, 1140, 86, None, 'note', sw=1)
+    g.raw('<rect x="36" y="610" width="40" height="16" rx="4" fill="#333" fill-opacity="0.18" stroke="#333" stroke-width="1.1"/>')
+    g.text(86, 618, '쇼트 점퍼 꽂음 = 신호 핀 (소켓 핀 n ↔ /DUTn)', 12)
+    g.wire([(36, 644), (76, 644)], arrow=False, color=C['pwr'][1], sw=2.2, dash=True)
+    g.text(86, 644, '쇼트 점퍼 뺌 + 점퍼선 = 전원 핀 (소켓 핀 n → J_PWR의 5V 또는 GND)', 12)
+    g.text(36, 670, '배치: JP는 소켓 양옆에 소켓 핀과 같은 순서로. J_PWR1/2는 소켓 위·아래 (어느 쪽 핀이든 점퍼선이 짧게).  실크: 소켓 핀 번호, JP 번호, 5V/GND', 12)
+
+
+# =====================================================================================  18 DUT_5V 레일
+@fig('18_dut_power', 1180, 380)
+def f18(g):
+    g.title('DUT_5V 레일', '보드 5V → 로드 스위치 → 전류 제한 → 전류 감시 → J_PWR1/2 → 점퍼선 → 칩 전원 핀')
+    items = [(['보드 VCC 5V', '배럴잭'], 'pwr'), (['로드 스위치', '켜기 / 끄기'], 'pwr'), (['eFuse', '전류 제한'], 'pwr'),
+             (['INA226 + 션트', '전류 · 전압 측정'], 'pwr'), (['J_PWR1 / J_PWR2', '+ 디커플링'], 'pwr'), (['점퍼선', '→ 칩 VCC 핀'], 'dut')]
+    xs = [20 + i * 192 for i in range(6)]
+    for i, ((lab, kind), x) in enumerate(zip(items, xs)):
+        g.box(x, 150, 160, 70, lab, kind, 13)
+        if i:
+            g.wire([(x - 32, 185), (x, 185)])
+    g.box(212, 70, 160, 40, 'EN ← KR260 Pmod 여유 핀', 'kr', 11, bold_first=False)
+    g.wire([(292, 110), (292, 150)]); g.text(300, 130, '기본 OFF (10k↓)', 11)
+    g.box(404, 70, 160, 40, 'FLT → KR260 (선택)', 'kr', 11, bold_first=False)
+    g.wire([(484, 150), (484, 110)])
+    g.wire([(676, 220), (676, 260)])
+    g.box(596, 260, 160, 40, 'I2C → KR260 (RPi 헤더)', 'kr', 11, bold_first=False)
+    g.wire([(868, 220), (868, 260)])
+    g.box(788, 260, 160, 40, '레벨 시프터 VCCB', 'safe', 11, bold_first=False)
+    g.box(20, 320, 1140, 44, None, 'note', sw=1)
+    g.text(36, 342, 'eFuse 전류 한계와 INA226 경보 임계값은 칩 대기·동작 전류를 확인한 뒤 정한다.  GND는 보드 GND 공통.  점퍼 작업은 레일 OFF에서만.', 12)
+
+
+# =====================================================================================  19 전원 공급 대안 비교
+@fig('19_power_options', 1180, 470)
+def f19(g):
+    g.title('DUT 전원 공급 방법 비교', '검토한 세 가지 주요 안. (다)를 채택')
+    titles = ['(가) 셀 구동버퍼로 전원', '(나) 핀마다 로드 스위치', '(다) 1x2 점퍼 + 공용 단자 (채택)']
+    bullets = [
+        ['출력 약 20Ω (32 mA에서 최소 3.8V)', '/DUTn에 디커플링 캡을 달 수 없음', '일반 모드: 595가 꺼져 전원도 꺼짐', '→ 살리려면 셀 게이트 28개 추가'],
+        ['80 mΩ, 디커플링 가능, 두 모드 동작', '부품 약 165개 추가 (핀당 5~6개)', '전원 설정용 595 체인 별도 필요', 'VCC/GND 동시 켜짐 인터록 필요'],
+        ['부품 약 30개, 면적 작음', '전원 품질 좋음 (점퍼선 짧게)', '칩 교체 시 점퍼 2~4개 이동', '점퍼 실수 → INA226 전류로 감지'],
+    ]
+    for i, x in enumerate((20, 405, 790)):
+        chosen = i == 2
+        g.box(x, 66, 370, 270, None, 'white', sw=2.4 if chosen else 1.2)
+        g.text(x + 185, 86, titles[i], 14, 'middle', 'bold', C['safe'][1] if chosen else INK)
+        if i == 0:
+            g.box(x + 20, 125, 130, 50, ['구동버퍼', '74LVC1G126'], 'scan', 12)
+            g.wire([(x + 150, 150), (x + 180, 150)])
+            g.box(x + 180, 130, 80, 40, '/DUTn', 'dut', 12)
+            g.wire([(x + 260, 150), (x + 290, 150)])
+            g.box(x + 290, 130, 60, 40, '소켓', 'dut', 12)
+        elif i == 1:
+            g.box(x + 20, 112, 90, 36, 'DUT_5V', 'pwr', 12)
+            g.wire([(x + 110, 130), (x + 130, 130)])
+            g.box(x + 130, 112, 110, 36, 'TPS22917', 'pwr', 12)
+            g.wire([(x + 240, 130), (x + 260, 130)])
+            g.box(x + 260, 112, 90, 36, '/DUTn', 'dut', 12)
+            g.wire([(x + 305, 148), (x + 305, 178), (x + 240, 178)])
+            g.box(x + 130, 162, 110, 32, 'N-MOSFET', 'pwr', 12)
+            g.wire([(x + 130, 178), (x + 110, 178)])
+            g.box(x + 20, 162, 90, 32, 'GND', 'white', 12)
+        else:
+            g.box(x + 20, 140, 80, 36, '/DUTn', 'dut', 12)
+            g.wire([(x + 100, 158), (x + 125, 158)], arrow=False)
+            g.box(x + 125, 150, 16, 16, None, 'white', r=2, sw=1.2)
+            g.box(x + 165, 150, 16, 16, None, 'white', r=2, sw=1.2)
+            g.wire([(x + 181, 158), (x + 230, 158)], arrow=False)
+            g.box(x + 230, 140, 110, 36, '소켓 핀 n', 'dut', 12)
+            g.box(x + 150, 100, 190, 30, 'J_PWR (5V · GND)', 'pwr', 12)
+            g.wire([(x + 173, 150), (x + 173, 131)], color=C['pwr'][1], sw=2, dash=True)
+            g.text(x + 133, 186, 'JPn', 11, 'middle', 'bold')
+        for k, s in enumerate(bullets[i]):
+            g.text(x + 20, 230 + k * 24, '· ' + s, 12)
+    g.box(20, 352, 1140, 100, None, 'note', sw=1)
+    g.text(36, 372, '기타 검토 후 제외: 칩별 퍼스낼리티 보드 PCB (DIP-28 고정이라 불필요) · 핀마다 2x3 점퍼 SIG/5V/GND (168핀, (다)로 대체)', 12)
+    g.text(36, 398, '74LVC2G126 두 채널 병렬 (약 2배, 디커플링·일반 모드 문제는 그대로) · 74ABT126 / FCT126 / ABT244 (출력 High가 32 mA에서 2.0V, 15 mA에서 2.4V)', 12)
+    g.text(36, 424, '게이트 드라이버 (UCC27517A, IRS2003, HIP4082) · RS-485 드라이버 (SN75176, MAX1487) — 용도가 다름', 12)
 
 
 # =====================================================================================  15 FPGA 구조
